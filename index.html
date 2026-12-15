@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ポチと おくすり</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body class="theme-elderly">
+  <main class="phone-frame" aria-live="polite">
+    <!-- デモ・発表用コントロール（画面切替タブ ＆ 時間帯テスト切替） -->
+    <section class="demo-bar" aria-label="デモ用操作パネル">
+      <div class="demo-bar-header">
+        📱 デモ・発表用コントロール（画面と時間帯を切り替えられます）
+      </div>
+
+      <div class="tab-grid" role="tablist" aria-label="画面の切り替え">
+        <button
+          type="button"
+          id="btn-tab-elderly"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+        >
+          ✅ 高齢者用画面
+        </button>
+        <button
+          type="button"
+          id="btn-tab-family"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+        >
+          🏠 家族用見守り画面
+        </button>
+      </div>
+
+      <div class="slot-selector" role="radiogroup" aria-label="時間帯テスト切替">
+        <span class="slot-label">🕒 時間帯テスト切替：</span>
+        <div class="slot-buttons">
+          <button type="button" class="slot-btn active" data-slot="朝">🌅 朝</button>
+          <button type="button" class="slot-btn" data-slot="昼">☀️ 昼</button>
+          <button type="button" class="slot-btn" data-slot="晩">🌙 晩</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- 画面本体（TypeScript側で高齢者用・家族用のDOMを切り替えて描画します） -->
+    <div id="app-root"></div>
+  </main>
+</body>
+</html>

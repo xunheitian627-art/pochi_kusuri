@@ -1,0 +1,529 @@
+/* ==========================================================================
+   犬のお世話 × 服薬見守りWebアプリ「ポチと おくすり」スタイルシート
+   スマホ・タブレット縦画面を意識した、高コントラスト＆温かい配色設計
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  color: #241c18;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.theme-elderly {
+  background-color: #fffdf0;
+}
+
+body.theme-family {
+  background-color: #f0f8ff;
+}
+
+/* スマホ縦画面を意識した中央コンテナ */
+.phone-frame {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 16px 16px 48px 16px;
+}
+
+/* --------------------------------------------------------------------------
+   上部デモ・発表用コントロール
+   -------------------------------------------------------------------------- */
+.demo-bar {
+  margin-bottom: 10px;
+}
+
+.demo-bar-header {
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #334155;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.tab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  min-height: 52px;
+  border-radius: 16px;
+  border: 2px solid #94a3b8;
+  background-color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1e293b;
+  cursor: pointer;
+  padding: 8px 10px;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-btn.active {
+  background-color: #fef3c7;
+  border-color: #d97706;
+  color: #1f1713;
+}
+
+.slot-selector {
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+
+.slot-label {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.slot-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.slot-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 2px solid #cbd5e1;
+  background-color: #f8fafc;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.slot-btn.active {
+  background-color: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+
+.section-divider {
+  margin: 12px 0 16px 0;
+  border: none;
+  border-top: 2px dashed #cbd5e1;
+}
+
+/* --------------------------------------------------------------------------
+   高齢者用画面（本文20px以上・ボタン24px以上・英語表記なし）
+   -------------------------------------------------------------------------- */
+.elderly-header {
+  background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 100%);
+  border: 3px solid #f59e0b;
+  border-radius: 22px;
+  padding: 14px 18px;
+  text-align: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.14);
+}
+
+.elderly-header-title {
+  font-size: 26px;
+  font-weight: 900;
+  color: #1f1713;
+  margin: 0;
+}
+
+.elderly-header-sub {
+  font-size: 21px;
+  font-weight: 700;
+  color: #443730;
+  margin-top: 4px;
+}
+
+.pochi-bubble {
+  position: relative;
+  background-color: #ffffff;
+  border: 3.5px solid #d97706;
+  border-radius: 24px;
+  padding: 16px 20px;
+  margin: 0 auto 14px auto;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.45;
+  color: #1f1713;
+  box-shadow: 0 5px 12px rgba(217, 119, 6, 0.15);
+}
+
+.pochi-bubble-happy {
+  background-color: #fffbeb;
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+.pochi-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 16px 14px 0 14px;
+  border-style: solid;
+  border-color: #d97706 transparent transparent transparent;
+}
+
+.pochi-bubble-happy::after {
+  border-color: #16a34a transparent transparent transparent;
+}
+
+.pochi-stage {
+  background: radial-gradient(circle, #ffffff 45%, #fef9c3 100%);
+  border: 3px solid #fde68a;
+  border-radius: 28px;
+  padding: 14px 10px 8px 10px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.pochi-stage-happy {
+  background: radial-gradient(circle, #ffffff 45%, #dcfce7 100%);
+  border-color: #86efac;
+}
+
+/* ポチのアニメーション */
+@keyframes pochiBeg {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.5deg);
+  }
+}
+
+@keyframes pochiHappy {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  35% {
+    transform: translateY(-12px) scale(1.03);
+  }
+  70% {
+    transform: translateY(-4px) scale(1.01);
+  }
+}
+
+@keyframes tailWag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes floatMark {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+.pochi-beg-anim {
+  animation: pochiBeg 2.2s ease-in-out infinite;
+}
+
+.pochi-happy-anim {
+  animation: pochiHappy 0.85s ease-in-out infinite;
+}
+
+.pochi-tail-wag {
+  transform-origin: 215px 195px;
+  animation: tailWag 0.35s ease-in-out infinite;
+}
+
+.pochi-float {
+  animation: floatMark 1.5s ease-in-out infinite;
+}
+
+.pochi-float-delay {
+  animation: floatMark 1.5s ease-in-out 0.5s infinite;
+}
+
+/* 特大アクションボタン（24px以上） */
+.action-primary-btn {
+  width: 100%;
+  min-height: 96px;
+  padding: 18px 20px;
+  border-radius: 26px;
+  border: 4px solid #9a3412;
+  background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.35;
+  cursor: pointer;
+  box-shadow: 0 7px 0 #9a3412, 0 10px 18px rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease;
+}
+
+.action-primary-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+}
+
+.action-primary-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #9a3412;
+}
+
+.action-primary-btn:disabled {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  box-shadow: none;
+  cursor: default;
+}
+
+.undo-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.undo-btn {
+  min-height: 48px;
+  padding: 10px 22px;
+  border-radius: 16px;
+  border: 2px solid #94a3b8;
+  background-color: #ffffff;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sound-replay-wrap {
+  text-align: center;
+  margin-top: 14px;
+}
+
+.sound-replay-btn {
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 18px;
+  border: 2.5px solid #f59e0b;
+  background-color: #fffbeb;
+  color: #451a03;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.received-stamp-card {
+  border-radius: 22px;
+  padding: 16px 18px;
+  margin-top: 18px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.received-stamp-header {
+  font-size: 20px;
+  font-weight: 800;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.received-stamp-main {
+  font-size: 28px;
+  font-weight: 900;
+  color: #111827;
+  margin: 4px 0;
+}
+
+.received-stamp-msg {
+  font-size: 21px;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   家族用見守り画面
+   -------------------------------------------------------------------------- */
+.family-hero {
+  background-color: #ffffff;
+  border: 2.5px solid #38bdf8;
+  border-radius: 20px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.family-hero-title {
+  font-size: 23px;
+  font-weight: 900;
+  color: #0c4a6e;
+}
+
+.family-hero-sub {
+  font-size: 16px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.family-section-title {
+  font-size: 21px;
+  font-weight: 900;
+  color: #0f172a;
+  margin: 18px 0 10px 0;
+  padding-left: 10px;
+  border-left: 6px solid #0284c7;
+}
+
+.status-card {
+  background-color: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 18px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.status-card-done {
+  background-color: #f0fdf4;
+  border-color: #22c55e;
+  color: #14532d;
+}
+
+.stamp-hint {
+  font-size: 16px;
+  color: #334155;
+  margin: 0 0 10px 0;
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stamp-send-btn {
+  min-height: 62px;
+  padding: 12px 10px;
+  border-radius: 16px;
+  border: 2.5px solid #94a3b8;
+  background-color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.stamp-send-btn:hover {
+  border-color: #0284c7;
+  background-color: #f8fafc;
+}
+
+.family-notice {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background-color: #e0f2fe;
+  border: 2px solid #38bdf8;
+  font-size: 16px;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+
+.timeline-item {
+  background-color: #ffffff;
+  border-left: 6px solid #f59e0b;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.timeline-item-stamp {
+  border-left-color: #38bdf8;
+  background-color: #f8fafc;
+}
+
+.timeline-time {
+  font-size: 14px;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.timeline-text {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-top: 2px;
+}
+
+.timeline-sub {
+  font-size: 15px;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.demo-settings {
+  margin-top: 18px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.demo-settings summary {
+  font-size: 16px;
+  font-weight: 800;
+  color: #334155;
+  cursor: pointer;
+}
+
+.demo-settings-body {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.name-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  font-size: 16px;
+}
+
+.reset-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 2px solid #ef4444;
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
